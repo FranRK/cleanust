@@ -1,0 +1,151 @@
+{
+  "settings": {
+    "interval_days": 7,
+    "check_tick_secs": 300,
+    "dry_run": true,
+    "include_optional_paths": false
+  },
+  "cleanup_targets": [
+    {
+      "id": "vscode_app_cache",
+      "category": "dev",
+      "type": "directory_contents",
+      "enabled": true,
+      "requires_process_closed": ["Code.exe"],
+      "paths": [
+        "%APPDATA%\\Code\\CachedExtensionVSIXs",
+        "%APPDATA%\\Code\\CachedData",
+        "%APPDATA%\\Code\\chatDictationModels",
+        "%APPDATA%\\Code\\Cache",
+        "%APPDATA%\\Code\\Code Cache",
+        "%APPDATA%\\Code\\GPUCache"
+      ],
+      "optional_paths": [
+        "%APPDATA%\\Code\\WebStorage"
+      ]
+    },
+    {
+      "id": "vscode_extensions_staging",
+      "category": "dev",
+      "type": "glob_directories",
+      "enabled": true,
+      "requires_process_closed": ["Code.exe"],
+      "base_path": "%USERPROFILE%\\.vscode\\extensions",
+      "pattern": "^\\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    {
+      "id": "npm_cache",
+      "category": "dev",
+      "type": "directory_contents",
+      "enabled": true,
+      "paths": [
+        "%LOCALAPPDATA%\\npm-cache"
+      ]
+    },
+    {
+      "id": "pnpm_cache",
+      "category": "dev",
+      "type": "mixed",
+      "enabled": true,
+      "paths": [
+        "%LOCALAPPDATA%\\pnpm-cache"
+      ],
+      "cli_command": "pnpm store prune"
+    },
+    {
+      "id": "pip_cache",
+      "category": "dev",
+      "type": "directory_contents",
+      "enabled": true,
+      "paths": [
+        "%LOCALAPPDATA%\\pip\\cache"
+      ]
+    },
+    {
+      "id": "amd_shader_cache",
+      "category": "gpu",
+      "type": "directory_contents",
+      "enabled": true,
+      "ignore_locked_files": true,
+      "paths": [
+        "%LOCALAPPDATA%\\AMD\\DxcCache",
+        "%LOCALAPPDATA%\\AMD\\DxCache",
+        "%LOCALAPPDATA%\\AMD\\OglCache",
+        "%LOCALAPPDATA%\\AMD\\VkCache",
+        "%LOCALAPPDATA%\\AMD\\cl.cache"
+      ]
+    },
+    {
+      "id": "fortnite_cache",
+      "category": "gaming",
+      "type": "directory_contents",
+      "enabled": true,
+      "requires_process_closed": [
+        "FortniteClient-Win64-Shipping.exe",
+        "EpicGamesLauncher.exe"
+      ],
+      "paths": [
+        "%LOCALAPPDATA%\\FortniteGame\\Saved\\PersistentDownloadDir",
+        "%LOCALAPPDATA%\\FortniteGame\\Saved\\Logs",
+        "%LOCALAPPDATA%\\FortniteGame\\Saved\\Crashes"
+      ],
+      "optional_paths": [
+        "%LOCALAPPDATA%\\FortniteGame\\Saved\\Demos"
+      ]
+    },
+    {
+      "id": "chrome_cache",
+      "category": "browsers",
+      "type": "directory_contents",
+      "enabled": true,
+      "requires_process_closed": ["chrome.exe"],
+      "paths": [
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Code Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\GPUCache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Service Worker\\CacheStorage"
+      ]
+    },
+    {
+      "id": "brave_cache",
+      "category": "browsers",
+      "type": "directory_contents",
+      "enabled": true,
+      "requires_process_closed": ["brave.exe"],
+      "paths": [
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache",
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Code Cache",
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\GPUCache",
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Service Worker\\CacheStorage"
+      ]
+    },
+    {
+      "id": "spotify_cache",
+      "category": "media",
+      "type": "directory_contents",
+      "enabled": true,
+      "requires_process_closed": ["Spotify.exe"],
+      "paths": [
+        "%LOCALAPPDATA%\\Spotify\\Storage"
+      ],
+      "side_effect": "Cierra la sesión del usuario en Spotify al borrar Storage"
+    },
+    {
+      "id": "adobe_media_cache",
+      "category": "media",
+      "type": "directory_contents",
+      "enabled": true,
+      "requires_process_closed": [
+        "AfterFX.exe",
+        "Adobe Premiere Pro.exe",
+        "Acrobat.exe"
+      ],
+      "paths": [
+        "%APPDATA%\\Adobe\\Common\\Media Cache",
+        "%APPDATA%\\Adobe\\Common\\Media Cache Files",
+        "%APPDATA%\\Adobe\\Common\\Peak Files",
+        "%LOCALAPPDATA%\\Adobe\\Acrobat\\DC\\Cache"
+      ]
+    }
+  ]
+}
