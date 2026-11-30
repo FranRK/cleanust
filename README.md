@@ -45,3 +45,8 @@ cargo run -- --once --force --dry-run
 ```powershell
 cargo test
 ```
+
+## TODO
+
+- [ ] Incluir una herramienta que detecte automáticamente carpetas con caché en la computadora del usuario.
+
